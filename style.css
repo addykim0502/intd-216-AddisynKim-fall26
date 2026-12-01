@@ -1,0 +1,180 @@
+/* Night Watch Alarm: style.css
+   Every value comes from the Figma spec sheet:
+   4 colours, Roboto in 2 weights (400 and 700), 3 text sizes,
+   4 spaces (8, 16, 32, 64) and one 720px column.
+   Margin and padding always get four values: top, right, bottom, left. */
+
+
+/* ---------- Spec sheet values ---------- */
+
+:root {
+    /* 4 colours */
+    --color-background: #000000;   /* page background */
+    --color-text:       #D2DCC8;   /* body text, site title */
+    --color-accent:     #72F44C;   /* section headings, links (the LED glow) */
+    --color-muted:      #8E9186;   /* lede, captions, footer, border lines */
+
+    /* 3 text sizes (size / line height) */
+    --heading-size: 40px;
+    --heading-line: 48px;
+    --text-size:    18px;
+    --text-line:    28px;
+    --small-size:   14px;
+    --small-line:   20px;
+
+    /* 4 spaces */
+    --space-s:  8px;
+    --space-m:  16px;
+    --space-l:  32px;
+    --space-xl: 64px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* ---------- Page ---------- */
+
+/* Set once here. Every element inherits this font, size and colour. */
+body {
+    margin: 0 0 0 0;
+    padding: var(--space-l) var(--space-m) var(--space-l) var(--space-m);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: "Roboto", Arial, Helvetica, sans-serif;
+    font-size: var(--text-size);
+    line-height: var(--text-line);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--color-accent);
+}
+
+/* The one 720px column, centred */
+.column {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ---------- Header ---------- */
+
+/* Same 1200px width as the hero, so the line under it is 1200 wide too */
+.site-header {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: var(--space-l) 0 var(--space-s) 0;
+    border-bottom: 1px solid var(--color-muted);
+}
+
+.hero {
+    margin: 0 0 var(--space-l) 0;
+}
+
+h1,
+h2 {
+    font-size: var(--heading-size);
+    line-height: var(--heading-line);
+}
+
+h1 {
+    margin: 0 0 var(--space-s) 0;
+    text-transform: uppercase;   /* R&D property 1 */
+}
+
+.lede {
+    margin: 0 0 var(--space-l) 0;
+    color: var(--color-muted);
+}
+
+/* The one flex rule: jump links in a row that wraps on small screens */
+.jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+    margin: 0 0 0 0;
+    padding: 0 0 var(--space-m) 0;
+    list-style: none;
+}
+
+.jump-links a {
+    text-decoration: none;   /* R&D property 2 */
+}
+
+
+/* ---------- Main ---------- */
+
+section {
+    padding: var(--space-xl) 0 var(--space-l) 0;
+}
+
+h2 {
+    margin: 0 0 var(--space-m) 0;
+    color: var(--color-accent);
+}
+
+p {
+    margin: 0 0 var(--space-m) 0;
+}
+
+/* Numbers and bullets sit on the text line, like the Figma list */
+section ol,
+section ul {
+    margin: 0 0 var(--space-s) 0;
+    padding: 0 0 0 0;
+}
+
+section ol {
+    list-style: decimal inside;
+}
+
+section ul {
+    list-style: disc inside;
+}
+
+section li {
+    margin: 0 0 var(--space-s) 0;
+}
+
+figure {
+    margin: var(--space-xl) 0 0 0;
+}
+
+figure img {
+    width: 100%;
+    height: auto;
+}
+
+figcaption {
+    margin: var(--space-s) 0 0 0;
+    color: var(--color-muted);
+    font-size: var(--small-size);
+    line-height: var(--small-line);
+}
+
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: var(--space-l) 0 var(--space-l) 0;
+    border-top: 1px solid var(--color-muted);
+    color: var(--color-muted);
+    font-size: var(--small-size);
+    line-height: var(--small-line);
+}
+
+.site-footer p {
+    margin: 0 0 var(--space-s) 0;
+}

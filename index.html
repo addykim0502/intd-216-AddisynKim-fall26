@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Night Watch Alarm — an explainer</title>
+    <meta name="description" content="A visual countdown that wakes soldiers for their night-shift duty changes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <img class="hero" src="images/hero.jpg" alt="A soldier asleep in a barracks bunk reaches toward the Night Watch Alarm, a wooden box with a glowing ring of lights and a blue screen that reads 'Shift start! Wake up!'" width="1200" height="600">
+         <div class="column">
+            <h1>Night Watch Alarm</h1>
+            <p class="lede">A visual countdown that wakes soldiers for their night-shift duty changes.</p>
+        </div>
+
+        <nav class="column">
+            <ul class="jump-links">
+                <li><a href="#what">What it is</a></li>
+                <li><a href="#who">Who it's for</a></li>
+                <li><a href="#how">How it works</a></li>
+                <li><a href="#remix">The remix</a></li>
+                <li><a href="#made">How it was made</a></li>
+                <li><a href="https://github.com/addykim0502/INTD-216-nightwatchalarm-fall26">Source on GitHub</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    
+    <main class="column">
+
+        <section id="what">
+            <h2>What it is</h2>
+            <p>The Night Watch Alarm is a small wooden box that helps soldiers wake up on time for their night-watch shift, without a phone or an internet connection. On the front there is a ring of lights and a small screen that shows how much time is left before the next shift.</p>
+            <p>Tilt the box to start the countdown. Ten minutes before the shift, the ring begins to glow and slowly gets brighter. When the countdown ends, the light flashes at full brightness and the screen says "Shift start! Wake up!" It brings time, light and information together in one simple tool.</p>
+        </section>
+
+        <section id="who">
+            <h2>Who it's for</h2>
+            <p>Our users are Korean soldiers who take turns doing night-watch duty. In South Korea, military service is mandatory for most able-bodied men, and night watch is one of the most common duties. Through the night, soldiers take turns guarding their posts, so someone always has to wake up for the next shift.</p>
+            <p>Soldiers cannot use their phones as alarms, so they usually rely on another soldier to wake them up. This is where the stress begins. Because of the strict military hierarchy, a junior soldier often has to wake up a senior soldier, which can feel uncomfortable and even risky. The person being woken up depends on someone else to remember, and the person waking them has to do it in a dark room full of people who are still sleeping. It is also hard to check the time in the dark, so many soldiers sleep lightly, worried that they will miss their turn.</p>
+            <p>The Night Watch Alarm lets each soldier wake up independently. It sits next to the bed, shows the time left at a glance, and uses light instead of sound. Our goal is not to change the military system, but to make one part of a soldier's daily routine a little easier to manage.</p>
+            <figure>
+                <img src="images/who.jpg" alt="A soldier sleeps in a dark barracks full of bunk beds. On his bedside table the Night Watch Alarm glows with a ring of warm lights and a screen that reads 'Next Shift 06:24:17'." width="720" height="405" loading="lazy">
+                <figcaption>A shared barracks at night. The alarm sits by the bed and shows the time left.</figcaption>
+            </figure>
+        </section>
+
+        <section id="how">
+            <h2>How it works</h2>
+            <p>The soldier only has to do one thing: tilt the box before going to sleep. Everything after that happens on its own, in four steps.</p>
+            <ol>
+                <li><strong>Tilt to start.</strong> A tilt switch inside the box senses that it has been tipped, and the countdown begins. In real use the countdown would be one or two hours.</li>
+                <li><strong>Countdown.</strong> The LCD screen shows "Next shift in" and the time left, so a soldier who wakes up in the night can check it in the dark.</li>
+                <li><strong>Light progression.</strong> Ten minutes before the shift, the LED ring turns on with a dim, warm light and gradually gets brighter, so the soldier starts to wake up slowly.</li>
+                <li><strong>Shift alert.</strong> When the countdown ends, the ring flashes at full brightness and the screen reads "Shift start! Wake up!"</li>
+            </ol>
+            <p>The input is the tilt switch. The outputs are the light from the LED ring and the text on the screen. For Demo Day we shortened the countdown to 20 seconds, so the light turned on with 10 seconds left.</p>
+            <figure>
+                <img src="images/how.jpg" alt="Six frames of a soldier and the device: the ring dark with the countdown at 00:20, a few lights glowing at 00:10, the ring brighter at 00:02, the ring at full brightness with 'Shift start! Wake up!' on screen, the soldier tilting the box to reset it, and the ring dark again at 00:20." width="720" height="405" loading="lazy">
+                <figcaption>Countdown, light progression, shift alert, then a tilt to reset.</figcaption>
+            </figure>
+        </section>
+
+        <section id="remix">
+            <h2>The remix</h2>
+            <p>To create the Night Watch Alarm, we combined two projects from the Arduino Projects Book. Each one solved half of our problem.</p>
+            <ul>
+                <li><a href="https://www.arduino.cc/">Project 08, Digital Hourglass</a>: a tilt switch starts a timer, and LEDs light up as time passes. We used its time-based countdown and gradual lighting, stretched the time from minutes to hours, and replaced the row of LEDs with a ring that slowly gets brighter.</li>
+                <li><a href="https://www.arduino.cc/">Project 11, Crystal Ball</a>: an LCD screen that answers with text. We used its display and text-based output to show the time left and the wake-up message.</li>
+            </ul>
+            <p>The light wakes the soldier gently, and the text tells them exactly how much time they have, all without a phone or an internet connection.</p>
+        </section>
+
+        <section id="made">
+            <h2>How it was made</h2>
+            <p>We developed the project in four stages. First, we sketched the form from the front, side and back: a box that stands next to the bed, with a handle on top and a slanted front so the light faces the sleeper. Second, we built the circuit on a breadboard and tested the code in the Arduino IDE. At Lee's Electronic, the staff showed us how to connect an LED ring and power it with a battery.</p>
+            <p>Third, we built the enclosure. A cardboard model showed that our first version was too wide, so we resized it and added openings for the wires. We drew the pieces in Adobe Illustrator and laser-cut them from wood, but the first cut did not fit together. We learned to test the fit with the real material, not just the numbers in the file. Fourth, we put everything together and softened the bright LEDs with transparent paper.</p>
+            <p>One happy failure taught us the most. While testing, the LEDs flickered or changed when a hand came close to the wires. At first we treated it as a bug, but then we asked why. The data wire to the LED ring carries a fast, delicate signal. Without a small resistor on that line and a ground shared by the battery and the Arduino, it picks up electrical noise, and the human body carries enough charge to disturb it. Knowing this helped us make the circuit stable, and taught us that a strange result is worth investigating before we try to fix it.</p>
+            <figure>
+                <img src="images/made.jpg" alt="Four stages of the device: pencil sketches of each piece, the Arduino circuit with the LCD screen and LED ring, the flat laser-cut wood pieces, and the finished wooden prototype from three angles." width="720" height="405" loading="lazy">
+                <figcaption>Sketches, circuit, laser-cut pieces, final prototype.</figcaption>
+            </figure>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="column">
+            <p>Page by Addisyn Kim. Device made with Hazel Chen.</p>
+            <p>INTD-216, Emily Carr University, Fall 2026.</p>
+            <p>Hand-coded in HTML and CSS.</p>
+            <p><a href="https://github.com/addykim0502/INTD-216-nightwatchalarm-fall26">Source on GitHub</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
